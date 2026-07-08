@@ -4,36 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Info System</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='ap.css') }}">
 </head>
 <body>
 
     <nav>
-        <h1>🎓 Student Portal</h1>
+        <h1>🎓 Student Management Portal</h1>
     </nav>
 
     <main class="container">
         <section class="card">
-            <h2>Add Student Record</h2>
-            <form id="student-form">
+            <h2>Add New Student</h2>
+            <form action="/add_student" method="POST">
                 <div class="input-group">
-                    <label>Student Name</label>
-                    <input type="text" id="name" placeholder="e.g. John Doe" required>
+                    <label for="name">Student Name</label>
+                    <input type="text" id="name" name="name" placeholder="Full Name" required>
                 </div>
+
                 <div class="input-group">
-                    <label>Attendance (%)</label>
-                    <input type="number" id="attendance" placeholder="0-100" required>
+                    <label for="attendance">Attendance (%)</label>
+                    <input type="number" id="attendance" name="attendance" min="0" max="100" placeholder="e.g. 85" required>
                 </div>
+
                 <div class="input-group">
-                    <label>Total Marks</label>
-                    <input type="number" id="marks" placeholder="Out of 500" required>
+                    <label for="marks">Total Marks</label>
+                    <input type="number" id="marks" name="marks" placeholder="Enter Score" required>
                 </div>
-                <button type="submit" class="btn-submit">Save Record</button>
+
+                <button type="submit" class="btn-submit">Add to Database</button>
             </form>
         </section>
 
         <section class="card">
-            <h2>Performance Overview</h2>
+            <h2>Student Performance</h2>
             <table id="student-table">
                 <thead>
                     <tr>
@@ -44,17 +47,20 @@
                     </tr>
                 </thead>
                 <tbody>
+                    {% for student in students %}
                     <tr>
-                        <td>Sample Student</td>
-                        <td>95%</td>
-                        <td>450</td>
-                        <td><span class="badge">Passing</span></td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.attendance }}%</td>
+                        <td>{{ student.marks }}</td>
+                        <td>
+                            <span class="badge">{{ student.status }}</span>
+                        </td>
                     </tr>
+                    {% endfor %}
                 </tbody>
             </table>
         </section>
     </main>
 
-    <script src="script.js"></script>
 </body>
 </html>
